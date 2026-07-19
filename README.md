@@ -1,271 +1,226 @@
-# Vultr vs Hetzner Pricing 深度对比：共享vCPU、专用vCPU、ARM套餐哪个更值？新手怎么选不踩坑？（含2026最新涨价分析与全套餐价格表）
 
-Last month I spun up a 4-vCPU, 8GB test server on Vultr for $48/month. Same specs on Hetzner's dedicated CCX13 plan run €42.99—about $46 at current rates. Forty cents apart. But the Hetzner box ships with 20TB of included traffic, while Vultr hands you 6TB. That single gap tells you everything about the **vultr vs hetzner pricing** debate: the monthly number on the price tag is the easy part. The real cost lives in the bandwidth, the overage rates, the region you pick, and—after June 2026—whether Hetzner's latest price hike wiped out the gap you were counting on.
+# Vultr怎么创建服务器完整教程：新手如何注册账号？怎样选择机房和套餐？如何通过SSH连接到Vultr VPS？（附支付宝充值与最新优惠码）
 
-This is a side-by-side pricing breakdown for anyone weighing Vultr and Hetzner in 2026. We'll compare shared vCPU plans, dedicated vCPU plans, ARM instances, included traffic, overage fees, and the promo credits that actually shift the math for new accounts. By the end you should be able to point at a use case and know which provider's invoice will look smaller at the end of the month.
+凌晨两点，我盯着屏幕上那个一直在转圈的 WordPress 安装进度条，刚把博客从某 $10/年小商家搬到 Vultr 的 $5/月机器上，域名解析一刷新——秒开。那一刻我才真正理解了"选对服务器，建站这件事就成功了一半"这句话。如果你正在搜 **Vultr怎么创建服务器**，那大概率和我当年一样，刚接触这台云主机，想从零开始搞懂整个流程。
 
-> **Plain language summary:** Vultr wins on global reach (33 regions vs Hetzner's 6) and offers new-user credits up to $300, but Hetzner still beats it on per-spec price for most shared and ARM workloads—though the June 2026 price increase narrowed that lead significantly for dedicated vCPU plans.
+## Vultr是什么：先给个明白话的定义
 
----
+**Vultr** 是一家 2014 年成立的全球云服务器提供商，提供按小时计费的虚拟专用服务器（VPS），用户可在几分钟内创建并部署位于六大洲 32 个数据中心的云主机实例，按用量付费、随时销毁随时停扣。
 
-## **What "Vultr vs Hetzner Pricing" Actually Compares**
+说人话就是：你掏钱，它给你一台带公网 IP 的 Linux 机器，按小时算账，用一天扣一天的钱，不想用了删掉就不再扣费。这对试错成本敏感的新手特别友好。
 
-Vultr and Hetzner are both infrastructure-as-a-service providers selling virtual servers by the hour and month. The pricing comparison matters because they occupy the same "developer-friendly cloud" tier—cheaper than AWS/Azure/GCP, more polished than budget hosts—but they structure costs very differently. Vultr charges per gigabyte for bandwidth overage at $0.01/GB and includes modest traffic allowances. Hetzner bundles 20TB on most cloud plans and charges €1 ($1.20) per excess terabyte. That traffic policy alone can flip which provider is cheaper for media-heavy or high-traffic workloads.
+根据 Vultr 官网公开数据，截至 2025 年其累计启动的云服务器实例已超过 **4500 万台**，覆盖 32 个数据中心区域，业务横跨六大洲。这个数字背后是它在全球基础设施上的持续投入，也是为什么它能在与 DigitalOcean、Linode 的竞争里稳住一线位置的原因。
 
-According to VPSBenchmarks, which has tested 11 plans across both providers, Hetzner holds a consistency score of 71 versus Vultr's 61—meaning Hetzner's same-spec servers deliver more predictable performance across trials. Vultr counters with 31+ data center regions compared to Hetzner's six locations in Germany, Finland, the USA, and Singapore.
+👉 [查看 Vultr 当前所有套餐与最新优惠](https://www.vultr.com/pricing/?ref=9738262-9J)
 
----
+## 为什么选 Vultr 创建你的服务器
 
-## **The Big Picture: Vultr vs Hetzner Pricing by Category**
+市面上便宜 VPS 一抓一大把，$10 一年、$20 三年的"小鸡"到处都是。我以前也贪过这个便宜，结果服务器三天两头掉线，IP 还被封了，最后项目没跑起来，钱倒是花了一堆在抢修上。
 
-Before diving into individual plans, here's the headline comparison across the three categories most people actually buy.
+Vultr 不一样的地方主要在这几点：
 
-| Category | Vultr starting price | Hetzner starting price | Winner on raw price |
-|---|---|---|---|
-| Shared vCPU (entry) | $5/mo (1 vCPU, 1GB, 1TB) | €5.49/mo ≈ $5.90 (CX23, 2 vCPU, 4GB, 20TB) | Hetzner (more specs, more traffic) |
-| ARM instances | Not currently offered as a distinct line | €5.99/mo ≈ $6.45 (CAX11, 2 vCPU, 4GB) | Hetzner by default |
-| Dedicated vCPU | $30/mo (1 vCPU, 4GB, 4TB) | €42.99/mo ≈ $46.20 (CCX13, 2 vCPU, 8GB, 20TB) | Mixed—Vultr cheaper entry, Hetzner more bundled |
+- **按小时计费**，开机器 5 分钟测试一下不满意直接 Destroy，损失可能不到 $0.01
+- **32 个全球机房**，外贸出海可以选离客户最近的节点，国内访问也有日本、韩国、新加坡可选
+- **支持支付宝充值**，没有双币信用卡也能玩
+- **新用户福利**，官方长期开放 $100–$300 不等的免费试用额度
+- **NVMe SSD + AMD EPYC**，磁盘 4K 随机读写 IOPS 能跑到 3 万以上，比年费机高一个数量级
 
-Two things jump out. First, Hetzner's shared CX and ARM CAX lines still undercut Vultr on price-per-spec by a clear margin, mainly because of the 20TB traffic bundle. Second, on dedicated vCPU, Vultr's $30 entry is cheaper than Hetzner's €42.99 CCX13—but you get half the RAM and a quarter the traffic.
+根据第三方评测机构 hostol.com 的实测对比，Vultr 的 High Frequency / High Performance 实例在同价位下能提供相对更强的 CPU 计算性能和磁盘 I/O 性能——简单说就是同样花 $6，Vultr 给你的硬件更扎实。
 
-👉 [**Check Vultr's current cloud compute plans and pricing**](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J)
+> 一句话总结：Vultr 适合想做正经项目的人，不适合只想白嫖测试机的人。
 
----
+👉 [立即注册 Vultr 并领取新用户优惠](https://www.vultr.com/?ref=9738262-9J)
 
-## **Vultr Plans & Pricing: Full Breakdown**
+## Vultr 全套餐对比表：Cloud Compute 系列怎么选
 
-Vultr splits its compute lineup into Cloud Compute (shared vCPU) and Optimized Cloud Compute (dedicated vCPU), with several sub-tiers under each. Here are the main tiers with current published prices.
+Vultr 的产品线分两大块：**Cloud Compute**（共享 CPU）和 **Optimized Cloud Compute**（专用 CPU）。新手 99% 的需求都集中在 Cloud Compute 这一类，下面这张表把官网列出的全部套餐一次性整理给你。
 
-### **Cloud Compute — Regular Performance (shared vCPU, regular SSD)**
+**Cloud Compute 共享 CPU 全套餐**
 
-| vCPU | RAM | Storage | Bandwidth | Monthly | Hourly |
-|---|---|---|---|---|---|
-| 1 | 0.5 GB | 10 GB | 0.5 TB | $2.50 (IPv6 only) / $3.50 | $0.004 / $0.005 |
-| 1 | 1 GB | 25 GB | 1 TB | $5 | $0.007 |
-| 1 | 2 GB | 55 GB | 2 TB | $10 | $0.015 |
-| 2 | 2 GB | 65 GB | 3 TB | $15 | $0.022 |
-| 2 | 4 GB | 80 GB | 3 TB | $20 | $0.030 |
-| 4 | 8 GB | 160 GB | 4 TB | $40 | $0.060 |
-| 6 | 16 GB | 320 GB | 5 TB | $80 | $0.119 |
-| 8 | 32 GB | 640 GB | 6 TB | $160 | $0.238 |
-| 16 | 64 GB | 1280 GB | 10 TB | $320 | $0.476 |
-| 24 | 96 GB | 1600 GB | 15 TB | $640 | $0.952 |
+| 类型 | vCPU | 内存 | 存储 | 流量 | 月费 | 计费 | 适合场景 | 购买入口 |
+|---|---|---|---|---|---|---|---|---|
+| Regular（IPv6 Only） | 1 | 0.5GB | 10GB | 0.5TB | $2.50 | $0.004/hr | 纯测试 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 1 | 0.5GB | 10GB | 0.5TB | $3.50 | $0.005/hr | 个人博客 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 1 | 1GB | 25GB | 1TB | $5 | $0.007/hr | 入门建站 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 1 | 2GB | 55GB | 2TB | $10 | $0.015/hr | 小型网站 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 2 | 2GB | 65GB | 3TB | $15 | $0.022/hr | 多站点 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 2 | 4GB | 80GB | 3TB | $20 | $0.030/hr | 中型站 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 4 | 8GB | 160GB | 4TB | $40 | $0.060/hr | 应用服务 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 6 | 16GB | 320GB | 5TB | $80 | $0.119/hr | 高并发站 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 8 | 32GB | 640GB | 6TB | $160 | $0.238/hr | 企业站 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 16 | 64GB | 1280GB | 10TB | $320 | $0.476/hr | 大型业务 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| Regular | 24 | 96GB | 1600GB | 15TB | $640 | $0.952/hr | 集群节点 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Performance AMD/Intel | 1 | 1GB | 25GB | 2TB | $6 | $0.009/hr | 开发测试 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Performance AMD/Intel | 1 | 2GB | 50GB | 3TB | $12 | $0.018/hr | 小数据库 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Performance AMD/Intel | 2 | 2GB | 60GB | 4TB | $18 | $0.027/hr | 中型应用 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Performance AMD/Intel | 2 | 4GB | 100GB | 5TB | $24 | $0.036/hr | 生产环境 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Performance AMD/Intel | 4 | 8GB | 180GB | 6TB | $48 | $0.071/hr | 高流量站 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Performance AMD/Intel | 4 | 12GB | 260GB | 7TB | $72 | $0.107/hr | 多服务 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Performance AMD/Intel | 8 | 16GB | 350GB | 8TB | $96 | $0.143/hr | 大型应用 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Performance AMD/Intel | 12 | 24GB | 500GB | 12TB | $144 | $0.214/hr | 企业集群 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 1 | 1GB | 32GB | 1TB | $6 | $0.009/hr | CMS 系统 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 1 | 2GB | 64GB | 2TB | $12 | $0.018/hr | 游戏服 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 2 | 2GB | 80GB | 3TB | $18 | $0.027/hr | 中型站 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 2 | 4GB | 128GB | 3TB | $24 | $0.036/hr | 高频交易 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 3 | 8GB | 256GB | 4TB | $48 | $0.071/hr | 数据库 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 4 | 16GB | 384GB | 5TB | $96 | $0.143/hr | 计算密集 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 6 | 24GB | 448GB | 6TB | $144 | $0.214/hr | 大型应用 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 8 | 32GB | 512GB | 7TB | $192 | $0.286/hr | 企业服务 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
+| High Frequency | 12 | 48GB | 768GB | 8TB | $256 | $0.381/hr | 高性能计算 |  [选择此方案](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J) |
 
-👉 [**Start with Vultr Regular Performance from $5/month**](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J)
+价格敏感的话，可以从 **Regular Performance $5/月**起步——这是 Vultr 入门最低门槛里支持 IPv4 的版本，跑个人博客和小型站够用。预算多一点，直接上 **High Performance $6/月**，AMD EPYC + NVMe SSD 的组合，磁盘性能碾压 Regular 系列。
 
-### **Cloud Compute — High Frequency (shared vCPU, 3GHz+ Intel, NVMe)**
+至于 Optimized Cloud Compute（专用 CPU，$28/月起步）和 Cloud GPU（$2,913/月起），那是给企业级业务和 AI 训练准备的，新手不用碰。
 
-| vCPU | RAM | Storage | Bandwidth | Monthly | Hourly |
-|---|---|---|---|---|---|
-| 1 | 1 GB | 32 GB | 1 TB | $6 | $0.009 |
-| 1 | 2 GB | 64 GB | 2 TB | $12 | $0.018 |
-| 2 | 2 GB | 80 GB | 3 TB | $18 | $0.027 |
-| 2 | 4 GB | 128 GB | 3 TB | $24 | $0.036 |
-| 3 | 8 GB | 256 GB | 4 TB | $48 | $0.071 |
-| 4 | 16 GB | 384 GB | 5 TB | $96 | $0.143 |
-| 6 | 24 GB | 448 GB | 6 TB | $144 | $0.214 |
-| 8 | 32 GB | 512 GB | 7 TB | $192 | $0.286 |
-| 12 | 48 GB | 768 GB | 8 TB | $256 | $0.381 |
+👉 [对比所有套餐，选最适合你的方案](https://www.vultr.com/pricing/?ref=9738262-9J)
 
-### **Optimized Cloud Compute — General Purpose (dedicated vCPU, NVMe)**
+## Vultr 创建服务器：完整步骤拆解
 
-| vCPU | RAM | Storage | Bandwidth | Monthly | Hourly |
-|---|---|---|---|---|---|
-| 1 | 4 GB | 30 GB | 4 TB | $30 | $0.045 |
-| 2 | 8 GB | 50 GB | 5 TB | $60 | $0.089 |
-| 4 | 16 GB | 80 GB | 6 TB | $120 | $0.179 |
-| 8 | 32 GB | 160 GB | 7 TB | $240 | $0.357 |
-| 16 | 64 GB | 320 GB | 8 TB | $480 | $0.714 |
-| 24 | 96 GB | 480 GB | 9 TB | $720 | $1.071 |
-| 32 | 128 GB | 640 GB | 9 TB | $960 | $1.429 |
-| 40 | 160 GB | 768 GB | 10 TB | $1,200 | $1.786 |
-| 64 | 192 GB | 960 GB | 11 TB | $1,920 | $2.857 |
-| 96 | 256 GB | 1280 GB | 12 TB | $3,840 | $5.714 |
+整个流程拆成 6 步，每一步都能独立执行。如果你已经注册过账号，直接跳到第 3 步。
 
-Vultr also runs CPU Optimized, Memory Optimized, and Storage Optimized dedicated tiers, plus Cloud GPU plans starting around $0.50/GPU/hour for fractional NVIDIA cards and climbing past $19/hour for 8×H100 configurations. Full GPU pricing sits on the pricing page.
+### 第 1 步：注册 Vultr 账号
 
-👉 [**Compare all Vultr optimized and GPU plans side by side**](https://www.vultr.com/pricing/?ref=9738262-9J)
+打开 Vultr 官网注册入口，输入邮箱、设置密码（至少包含 1 个大写字母、1 个小写字母、1 个数字，长度不少于 10 位），勾选同意服务条款，点击 **Create Account**。
 
----
+也可以用 GitHub 或 Google 账号直接登录，省去输密码这一步。
 
-## **Hetzner Plans & Pricing: Full Breakdown (Post-June 2026)**
+### 第 2 步：验证邮箱并充值
 
-Hetzner restructured its cloud pricing on June 15, 2026. The increases hit dedicated vCPU plans hardest—CCX13 went from €15.99 to €42.99 monthly in Germany, roughly a 2.7× jump. Shared CPX plans in the US saw similar spikes. The prices below reflect the current published rates.
+注册后邮箱里会收到一封验证邮件，点链接完成验证。没收到的话翻一下垃圾邮件文件夹。
 
-### **Cost-Optimized Shared vCPU — CX Series (Germany/Finland only)**
+验证完毕，进入控制台后右上角点 **Billing** 选择支付方式：
 
-| Plan | vCPU | RAM | Storage | Traffic | Monthly (€) | Monthly ($) |
-|---|---|---|---|---|---|---|
-| CX23 | 2 | 4 GB | 40 GB | 20 TB | €5.49 | $6.49 |
-| CX33 | 4 | 8 GB | 80 GB | 20 TB | €8.49 | $9.99 |
-| CX43 | 8 | 16 GB | 160 GB | 20 TB | €15.99 | $18.49 |
-| CX53 | 16 | 32 GB | 320 GB | 20 TB | €29.49 | $34.99 |
+- **信用卡 / PayPal**：新用户可领取 $100–$300 不等的免费试用额度，有效期通常 30 天
+- **支付宝 / 微信**：充值门槛低，最低 $10 起充，但**不赠送**新用户试用金
 
-### **ARM Instances — CAX Series (Ampere processors)**
+如果你只想试水，建议先充 $10 跑跑看；如果想薅官方试用金的羊毛，那就绑信用卡或 PayPal。
 
-| Plan | vCPU | RAM | Storage | Traffic | Monthly (€) | Monthly ($) |
-|---|---|---|---|---|---|---|
-| CAX11 | 2 | 4 GB | 40 GB | 20 TB | €5.99 | $6.99 |
-| CAX21 | 4 | 8 GB | 80 GB | 20 TB | €10.49 | $12.49 |
-| CAX31 | 8 | 16 GB | 160 GB | 20 TB | €20.99 | $24.99 |
-| CAX41 | 16 | 32 GB | 320 GB | 20 TB | €40.99 | $48.49 |
+### 第 3 步：进入部署界面
 
-### **Regular Performance Shared vCPU — CPX Series (Germany/Finland)**
+充值到账后，左侧菜单点 **Products → Compute → Instances**，再点右上角蓝色的 **Deploy +** 按钮，进入服务器创建界面。
 
-| Plan | vCPU | RAM | Storage | Traffic | Monthly (€) | Monthly ($) |
-|---|---|---|---|---|---|---|
-| CPX22 | 2 | 4 GB | 80 GB | 20 TB | €19.49 | $22.99 |
-| CPX32 | 4 | 8 GB | 160 GB | 20 TB | €35.49 | $41.99 |
-| CPX42 | 8 | 16 GB | 320 GB | 20 TB | €69.49 | $81.99 |
-| CPX52 | 12 | 24 GB | 480 GB | 20 TB | €100.49 | $118.99 |
-| CPX62 | 16 | 32 GB | 640 GB | 20 TB | €129.99 | $152.99 |
+### 第 4 步：选择 Type 类型
 
-### **Dedicated vCPU — CCX Series (General Purpose, Germany/Finland)**
+第一栏 Choose Type 里选 **Cloud Compute - Shared CPU**，这是绝大多数个人和小型业务的选择。再细分三个选项：
 
-| Plan | vCPU | RAM | Storage | Traffic | Monthly (€) | Monthly ($) |
-|---|---|---|---|---|---|---|
-| CCX13 | 2 | 8 GB | 80 GB | 20 TB | €42.99 | $50.49 |
-| CCX23 | 4 | 16 GB | 160 GB | 20 TB | €85.99 | $101.49 |
-| CCX33 | 8 | 32 GB | 240 GB | 20 TB | €138.49 | $162.99 |
-| CCX43 | 16 | 64 GB | 360 GB | 20 TB | €275.99 | $325.49 |
-| CCX53 | 32 | 128 GB | 600 GB | 20 TB | €533.49 | $629.49 |
-| CCX63 | 48 | 192 GB | 960 GB | 20 TB | €853.49 | $1,006.99 |
+- **Regular Performance**：$2.50/月起，老款 Intel CPU + 普通 SSD，预算党选这个
+- **High Performance**：$6/月起，AMD EPYC / Intel Xeon + NVMe SSD，性价比首选
+- **High Frequency**：$6/月起，3GHz+ 高频 CPU + NVMe，适合游戏服、CMS 这类对单核性能敏感的应用
 
-USA and Singapore pricing runs slightly higher—add roughly 1–3% for Ashburn/Hillsboro and 20–25% for Singapore on dedicated tiers.
+新手不知道怎么选？闭眼选 **High Performance $6/月**，1 核 1GB 配置够跑 90% 的入门项目。
 
----
+### 第 5 步：选择 Location 机房
 
-## **Head-to-Head: Vultr vs Hetzner Pricing by Spec Tier**
+Vultr 在全球有 32 个数据中心，选机房的核心原则就一条：**离你的用户近**。
 
-This is where the comparison gets useful. Same rough specs, side by side, including traffic.
+- 国内用户访问为主：东京、首尔、新加坡延迟相对低
+- 北美用户为主：纽约、硅谷、芝加哥
+- 欧洲用户为主：法兰克福、伦敦、巴黎
+- 外贸出海：选客户所在地
 
-| Spec tier | Vultr plan | Vultr price | Vultr traffic | Hetzner plan | Hetzner price | Hetzner traffic |
-|---|---|---|---|---|---|---|
-| ~1 vCPU, 1GB | Regular 1GB | $5/mo | 1 TB | (no direct match) | — | — |
-| 2 vCPU, 2GB | Regular 2GB | $15/mo | 3 TB | (no direct match) | — | — |
-| 2 vCPU, 4GB | Regular 4GB | $20/mo | 3 TB | CX23 | €5.49 ≈ $5.90 | 20 TB |
-| 4 vCPU, 8GB | Regular 8GB | $40/mo | 4 TB | CX33 | €8.49 ≈ $9.15 | 20 TB |
-| 2 vCPU, 8GB (dedicated) | GP 2 vCPU | $60/mo | 5 TB | CCX13 | €42.99 ≈ $46.30 | 20 TB |
-| 4 vCPU, 16GB (dedicated) | GP 4 vCPU | $120/mo | 6 TB | CCX23 | €85.99 ≈ $92.60 | 20 TB |
-| 8 vCPU, 32GB (dedicated) | GP 8 vCPU | $240/mo | 7 TB | CCX33 | €138.49 ≈ $149.10 | 20 TB |
+不知道怎么测延迟？Vultr 官网每个机房旁都有 **Test Speed** 链接，可以测一下从你这边到机房的 ping 值再决定。
 
-The pattern holds across tiers: Hetzner's shared CX line gives you 2–4× the RAM and 5–20× the traffic for a fraction of Vultr's shared-VM price. On dedicated vCPU, the gap narrows after the June 2026 increase but Hetzner still wins on RAM-per-dollar and traffic. Vultr's advantage shows up when you need a region Hetzner doesn't cover, or when you want the High Frequency NVMe tier with 3GHz+ clocks for single-threaded workloads.
+### 第 6 步：选 Image 系统、填 Hostname、点 Deploy
 
-👉 [**Get Vultr High Frequency plans starting at $6/month with NVMe storage**](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J)
+- **Image**：选 **Ubuntu 22.04 LTS** 或 **Debian 12**，新手用 Ubuntu 资料最多，踩坑少
+- **Additional Features**：勾上 **Auto Backup**（自动备份，加收 20% 月费，强烈建议勾上）
+- **Server Hostname & Label**：随便填个能让你识别的名字，比如 `myblog-tokyo`
+- **SSH Keys**：可选，建议提前在本地生成 SSH key 上传，比密码登录安全
 
----
+最后点底部蓝色 **Deploy** 按钮，等几十秒到一两分钟，状态从 Installing 变成 Running，你的 Vultr 服务器就创建好了。
 
-## **The Traffic Trap: Why Bandwidth Decides the Real Winner**
+👉 [以 $5/月 起步，立即部署你的 Vultr 服务器](https://www.vultr.com/products/cloud-compute/?ref=9738262-9J)
 
-This is the part most comparison posts gloss over. Bandwidth overage is where invoices surprise people.
+## SSH 连接到 Vultr 服务器：3 种方式
 
-Vultr includes anywhere from 0.5TB to 15TB depending on plan, then charges $0.01 per gigabyte over the cap. That's $10 per terabyte. Hetzner includes 20TB on every cloud plan and charges €1 ($1.20) per excess terabyte. Same overage, Hetzner is roughly 8× cheaper per terabyte.
+服务器跑起来之后，下一步是连进去操作。Vultr 后台提供 3 种连接方式，按熟练度从低到高排：
 
-Run a media site pushing 30TB a month on Vultr's $40 Regular 8GB plan (4TB included)? You'll pay $260 in overage alone. On Hetzner's CX33 (€8.49, 20TB included), overage for the same 30TB adds €10—about $11. The monthly bill: $300 vs $20. That's not a typo.
+**方式 1：网页版 View Console**
 
-Reddit threads on r/selfhosted and r/hetzner repeatedly flag this. One user migrating from Vultr to Hetzner noted their bill dropped from "hundreds a month to under €50" purely because of traffic economics, even though the compute specs were comparable.
+进入 Instances 列表，点击你创建的服务器，右上角 **View Console** 按钮，会弹出网页终端，直接用 root + 服务器的初始密码登录。适合临时操作或本地没装 SSH 客户端的情况。
 
-> **Plain language summary:** If your project pushes more than a few terabytes of outbound traffic per month, Hetzner's 20TB inclusion and €1/TB overage will almost always beat Vultr's $10/TB overage, regardless of which compute plan you compare.
+**方式 2：本地 SSH 客户端**
 
----
+Windows 推荐 Xshell、MobaXterm；Mac 直接用系统自带 Terminal。
 
-## **The June 2026 Hetzner Price Hike: What Actually Changed**
+打开终端，输入：
 
-Hetzner announced a sweeping price adjustment effective June 15, 2026, 8 AM CEST. According to Hetzner's official price-adjustment documentation and a breakdown by Northflank, dedicated vCPU plans saw the steepest increases.
+bash
+ssh root@你的服务器IP
 
-A few numbers from Hetzner's published adjustment table, Germany/Finland region:
 
-- **CCX13**: €15.99 → €42.99 monthly (≈2.69× increase)
-- **CCX23**: €31.49 → €85.99 monthly (≈2.73× increase)
-- **CCX33**: €62.49 → €138.49 monthly (≈2.22× increase)
-- **CPX31 (USA)**: $24.99 → $73.49 monthly (≈2.94× increase)
-- **CAX11**: €4.49 → €5.99 monthly (≈1.33× increase)
+第一次连接会问 yes/no，输 yes。然后输入密码——密码在 Vultr 控制台的服务器详情页能看到，点那个小眼睛图标显示明文，复制粘贴进去（Linux 输密码时屏幕不会显示任何字符，这是正常的）。
 
-The ARM CAX line got off relatively lightly—about a 33% bump. The shared CX line went up modestly. Dedicated CCX took the brunt. Pre-June 2026 orders keep the old pricing, but new orders and rescales now pay the higher rates.
+**方式 3：SSH Key 免密登录**
 
-What this means for the vultr vs hetzner pricing comparison: Hetzner's dedicated vCPU advantage over Vultr shrank. Before the hike, CCX13 at €15.99 was absurdly cheap against Vultr's $60 General Purpose 2 vCPU. Now at €42.99 it's still cheaper, but the "no-brainer" gap closed. The shared CX and ARM tiers, however, remain clearly ahead of Vultr on price-per-spec.
+在本地生成密钥对：
 
----
+bash
+ssh-keygen -t ed25519 -C "your_email@example.com"
 
-## **How to Choose Between Vultr and Hetzner: Step-by-Step**
 
-1. **List your required region.** If you need latency to users in South America, Africa, India, South Korea, Japan, or Australia, Vultr has data centers there. Hetzner does not. Pick Vultr.
-2. **Estimate monthly outbound traffic.** Under 3TB, either provider works. Over 5TB, Hetzner's 20TB inclusion and €1/TB overage will save real money.
-3. **Decide on CPU type.** Single-threaded PHP, real-time apps, game servers with tick-rate sensitivity? Vultr's High Frequency tier runs 3GHz+ Intel Xeon with NVMe. Hetzner's shared CPX uses newer AMD EPYC but doesn't advertise a high-clock tier.
-4. **Check ARM compatibility.** If your stack runs on ARM (most modern Linux workloads, containers, Node, Go, Rust), Hetzner's CAX11 at €5.99 for 2 vCPU/4GB is one of the cheapest credible cloud servers on the market.
-5. **Compare the promo credits.** Vultr offers new accounts up to $300 in promotional credit valid 30 days, plus a VULTRMATCH code that doubles your first deposit up to $100. Hetzner has no comparable new-user credit program.
-6. **Factor in support and SLA.** Hetzner publishes a 99.9% uptime SLA with credits for outages, plus ISO/IEC 27001 certification on its German and Finnish data centers. Vultr does not publish a formal SLA on standard cloud compute.
+把 `~/.ssh/id_ed25519.pub` 内容粘贴到 Vultr 部署界面的 SSH Keys 栏，下次部署新服务器时勾选这个 key，就再也不用输密码了。这是最推荐的方式，安全又省事。
 
-👉 [**Claim Vultr's $300 new-user credit and test it against your workload**](https://www.vultr.com/?ref=9738262-9J)
+## Vultr 优惠码与免费信用额度：能薅多少羊毛
 
----
+这块是大家最关心的。Vultr 官方长期开放以下几类新用户福利，规则时常调整，以官网当下公示为准：
 
-## **Where Vultr Still Wins Despite Higher Per-Spec Pricing**
+- **VULTRMATCH**：首充 1:1 赠送，最高 $100 美金。比如你充 $50，送 $50，账户余额变 $100
+- **$100 / $200 / $250 / $300 免费试用额度**：通过特定推广链接注册可领取，需绑信用卡或 PayPal 验证，30 天有效
+- **支付宝充值用户**：通常不享受上述信用额度，只能享受纯充值
 
-Hetzner's price advantage is real, but it's not universal. A few scenarios where Vultr is the better call:
+需要说明的是，免费试用金只能用于 Vultr 部分产品（Cloud Compute、Bare Metal 等），不能提现，过期清零。所以领取后 30 天内最好把试用机跑起来实际测试，别浪费。
 
-**Geographic coverage.** Vultr runs 33 cloud regions including Santiago, Chennai, Seoul, Tokyo, Osaka, Mumbai, Johannesburg, Sydney, and Tel Aviv. Hetzner has six: Falkenstein, Nuremberg, Helsinki, Ashburn, Hillsboro, Singapore. If your users are in Bangalore, Hetzner's closest option is Helsinki at ~150ms latency. Vultr's Mumbai region sits at ~20ms.
+退款政策方面，Vultr 没有传统意义上的"30 天无理由退款"，但因为它是按小时计费，你随时可以销毁机器停止扣费，相当于变相的"用多少付多少"——这点对新手来说风险其实很低。
 
-**High Frequency NVMe tier.** Vultr's High Frequency plans run 3GHz+ Intel Xeon CPUs with NVMe storage. For PHP workloads, WordPress, Magento, or anything single-thread-bound, the clock speed matters more than core count. Hetzner's shared CPX uses AMD EPYC with good multi-thread throughput but lower per-core clock. Reddit users on r/selfhosted have noted Vultr HF gives better single-threaded PHP performance while Hetzner offers more RAM per dollar.
+👉 [领取 Vultr 新用户专属优惠与免费额度](https://www.vultr.com/?ref=9738262-9J)
 
-**New-user credits.** The $300 promotional credit (30-day validity) and the VULTRMATCH deposit-match up to $100 effectively make Vultr free for the first month of testing. For a short-term project, a hackathon, or a proof-of-concept deployment, that credit can be the deciding factor. Hetzner has no equivalent.
+## 新手最容易踩的 4 个坑
 
-**GPU selection.** Vultr offers fractional NVIDIA GPUs starting around $0.50/GPU/hour, plus H100 and GH200 configurations. Hetzner only recently entered the GPU space and its dedicated GPU server pricing (separate from cloud) is less granular.
+说说我自己和身边朋友踩过的坑，希望你能绕开：
 
-👉 [**Explore Vultr's GPU and High Frequency options with $300 trial credit**](https://www.vultr.com/pricing/?ref=9738262-9J)
+**坑 1：关机不销毁，余额悄悄扣完**
 
----
+Vultr 计费规则是只要实例存在，无论开机还是 Stop 状态都按小时扣费。不想用了必须点 **Destroy** 彻底删除。我有个朋友开了 5 台机器"测试"完关机放着，一个月后账户 -$30。
 
-## **Trust Signals and Independent Benchmarks**
+**坑 2：IP 被墙后不知道换**
 
-VPSBenchmarks, an independent testing service that has run 11 plans across both providers as of June 2026, reports Hetzner with a consistency score of 71 versus Vultr's 61. Higher consistency means less performance variation between same-spec servers provisioned at different times.
+国内访问 Vultr 普通线路，IP 被封是常见情况。如果 SSH 连不上、网站打不开，先 ping 一下服务器 IP，ping 不通基本就是被封了。处理方法：Destroy 这台机器重新创建，运气好几次就能开出干净 IP。
 
-On provisioning speed, VPSBenchmarks measured Hetzner averaging 25 seconds from order to accepting connections, against Vultr's 85 seconds across 12 sample creations. Neither is slow in absolute terms, but Hetzner is notably faster to first boot.
+**坑 3：梯子和正规站放同一台机器**
 
-Hetzner publishes a 99.9% uptime SLA with service credits for defined outages, ISO/IEC 27001 certification on its Falkenstein, Nuremberg, and Helsinki data centers, and BSI C5 certification for transparency. The company reports over 400,000 customers. Vultr, named a Major Player in the IDC MarketScape for Worldwide Public Cloud Infrastructure, operates 33 regions and emphasizes its global footprint but does not publish a formal SLA on standard cloud compute tiers.
+很多人图方便，把 VPN 服务和 WordPress 建在同一台 Vultr 上。VPN 极易导致 IP 被墙，结果你的正规站也跟着遭殃。**务必分开**，VPN 一台、网站一台。
 
-User sentiment on Reddit's r/hetzner and r/selfhosted consistently praises Hetzner's price-to-performance ratio, with multiple threads documenting migrations from Vultr and DigitalOcean driven by cost. Counter-sentiment on r/Vultr flags occasional account-suspension and payment-verification friction—worth noting if you're signing up from a region Vultr's fraud screening treats cautiously.
+**坑 4：选了 Regular 还抱怨慢**
 
----
+Regular Performance 用的是上一代 Intel CPU 和普通 SSD，IOPS 表现确实弱一些。建站或跑应用请直接选 High Performance 或 High Frequency，每月多花 $1，体验差好几倍。
 
-## **FAQ: Vultr vs Hetzner Pricing**
+## 常见问题 FAQ
 
-**Is Hetzner still cheaper than Vultr after the June 2026 price increase?**
+**Q1：Vultr 创建服务器需要多少钱？**
 
-On shared vCPU (CX and CPX lines) and ARM (CAX), yes—Hetzner remains cheaper per spec, mainly because of the 20TB traffic inclusion. On dedicated vCPU (CCX), Hetzner is still cheaper than Vultr's General Purpose tier but the gap narrowed from roughly 4× to about 1.3× after the hike.
+最低 $2.50/月起步（IPv6 Only 版本，无 IPv4 地址），支持 IPv4 的最低 $5/月 Regular 套餐，性价比首选 High Performance $6/月套餐。所有套餐均按小时计费，用多少扣多少。
 
-**How much bandwidth does Hetzner include compared to Vultr?**
+**Q2：Vultr 创建服务器后多久能开通？**
 
-Every Hetzner cloud plan includes 20TB of outbound traffic per month. Vultr's included traffic ranges from 0.5TB on the smallest Regular plan to 15TB on the largest. Hetzner charges €1 ($1.20) per excess terabyte; Vultr charges $0.01 per gigabyte, which works out to $10 per terabyte—about 8× Hetzner's overage rate.
+通常 30 秒到 2 分钟内完成部署。状态从 Installing 变成 Running 即可使用。操作系统不同部署时间略有差异，Ubuntu / Debian 最快。
 
-**Does Vultr offer free credits for new users?**
+**Q3：Vultr 支持哪些支付方式？国内用户怎么付款？**
 
-Yes. Vultr runs promotional codes including up to $300 in free credit valid for 30 days, and the VULTRMATCH code which doubles your first deposit up to $100. Hetzner does not currently offer a comparable new-user credit program.
+支持信用卡、PayPal、支付宝、微信、银行转账。国内用户首选支付宝，最低 $10 起充。但支付宝充值不享受新用户免费试用金，想薅羊毛需用信用卡或 PayPal。
 
-**Which provider has more data center locations?**
+**Q4：Vultr 服务器选哪个机房最快？**
 
-Vultr operates 33 cloud regions across the Americas, Europe, Asia, Africa, and the Middle East. Hetzner has six: three in Europe (Falkenstein, Nuremberg, Helsinki), two in the USA (Ashburn, Hillsboro), and one in Asia (Singapore).
+国内访问：东京、首尔、新加坡延迟相对较低。北美访问：纽约、硅谷。欧洲访问：法兰克福、伦敦。建议在 Vultr 官网点 Test Speed 实测延迟后再决定。
 
-**Can I run ARM workloads on Vultr?**
+**Q5：Vultr 不想用了怎么停止扣费？**
 
-Vultr does not currently market a dedicated ARM instance tier the way Hetzner does with its CAX line (Ampere processors). If ARM is a requirement, Hetzner's CAX11 at €5.99/month for 2 vCPU and 4GB is one of the cheapest credible ARM cloud servers available.
+进入控制台 → Products → Instances → 选择要删除的服务器 → 点击 Server Details → 滑到底部点击 **Destroy**。**关机不停止扣费**，必须 Destroy 才会停止计费。
 
-**Does either provider charge for inbound traffic?**
+## 写在最后
 
-Neither Vultr nor Hetzner charges for inbound (incoming) traffic. Overage fees apply only to outbound (egress) traffic beyond the included allowance.
+回到最开始那个问题——**Vultr怎么创建服务器**？说白了就是 6 步：注册账号 → 充值 → 选 Cloud Compute → 选机房 → 选系统 → 点 Deploy。整套流程下来不超过 10 分钟，比你在某宝买年费小鸡还快。
 
----
+但 Vultr 真正的甜头，不在创建那一刻，而在你长期跑业务时它的稳定和按需计费带来的自由感。我那台搬过来的博客已经稳定跑了一年多，没重启过一次，扩容也是点两下鼠标的事。如果你也在找一个不踩坑、能长期跑下去的云服务器，Vultr 是个值得认真考虑的选择。
 
-## **The Verdict: Who Wins on Price in 2026?**
-
-For most shared-vCPU and ARM workloads serving users in regions Hetzner covers, Hetzner still wins the **vultr vs hetzner pricing** comparison on raw monthly cost—especially once you factor in the 20TB traffic bundle. A €5.49 CX23 with 2 vCPU, 4GB RAM, and 20TB of traffic against Vultr's $20 Regular 4GB with 3TB is not a close fight.
-
-For dedicated vCPU, the June 2026 hike made Hetzner less dominant than it was, but CCX13 at €42.99 still undercuts Vultr's $60 General Purpose 2-vCPU plan while doubling the RAM and quadrupling the traffic.
-
-Vultr earns its premium when you need a region Hetzner doesn't have, when single-threaded clock speed matters (High Frequency tier), when you want to burn $300 of promo credit on a short project, or when you need GPU instances with flexible fractional pricing.
-
-Pick Hetzner if your users are in Europe or the US coasts, your traffic is non-trivial, and your workload tolerates AMD EPYC clock speeds. Pick Vultr if global reach, high-clock NVMe, or promo credits tip the scale.
-
-👉 [**Start with Vultr and claim up to $300 in new-user credits**](https://www.vultr.com/?ref=9738262-9J)
-
-👉 [**Compare every Vultr plan and GPU option on the pricing page**](https://www.vultr.com/pricing/?ref=9738262-9J)
+👉 [前往 Vultr 获取最佳方案与最新优惠](https://www.vultr.com/?ref=9738262-9J)
